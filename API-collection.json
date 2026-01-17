@@ -1,0 +1,413 @@
+{
+  "v": 7,
+  "name": "API-collection",
+  "folders": [
+    {
+      "v": 7,
+      "name": "Auth",
+      "folders": [],
+      "requests": [
+        {
+          "v": "12",
+          "name": "register",
+          "method": "POST",
+          "endpoint": "http://<<baseURL>>/auth/register",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"username\": \"Jenny2\",\n  \"email\":    \"jenny2@example.com\",\n  \"password\": \"pw\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "Login",
+          "method": "POST",
+          "endpoint": "http://<<baseURL>>/auth/login",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{ \"username\":\"Jenny2\",\"password\":\"pw\" }"
+          },
+          "requestVariables": [],
+          "responses": {}
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "_ref_id": "coll_ma9mwk6f_e6c152b6-f1e4-4e3d-a37b-c465d1b50af6"
+    },
+    {
+      "v": 7,
+      "name": "User",
+      "folders": [],
+      "requests": [
+        {
+          "v": "12",
+          "name": "GetUser",
+          "method": "GET",
+          "endpoint": "http://<<baseURL>>/users",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": ""
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "NewUser",
+          "method": "POST",
+          "endpoint": "http://<<baseURL>>/users",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"username\": \"Jenny\",\n  \"email\": \"jenny@example.com\",\n  \"passwordHash\": \"password\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "endpoint": "http://<<baseURL>>/users/<<userId>>",
+          "name": "GetUserbyID",
+          "params": [],
+          "headers": [],
+          "method": "GET",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "endpoint": "http://<<baseURL>>/users/<<userId>>",
+          "name": "UpdateUser",
+          "params": [],
+          "headers": [],
+          "method": "PUT",
+          "auth": {
+            "authType": "bearer",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"email\": \"updated@example.com\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "endpoint": "http://<<baseURL>>/users/<<userId>>",
+          "name": "DeleteUser",
+          "params": [],
+          "headers": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{token}}",
+              "active": true,
+              "description": ""
+            }
+          ],
+          "method": "POST",
+          "auth": {
+            "authType": "bearer",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "_ref_id": "coll_ma9mymqq_f385c6f1-ede7-40e3-bc98-1152e7a521c5"
+    },
+    {
+      "v": 7,
+      "name": "Post",
+      "folders": [],
+      "requests": [
+        {
+          "v": "12",
+          "name": "GetAllPost",
+          "method": "GET",
+          "endpoint": "http://<<baseURL>>/posts",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "GetPostByID",
+          "method": "GET",
+          "endpoint": "http://<<baseURL>>/posts/6812022d748174d8c7c5b17d",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODEyMTgwYzhlMDdhZmI5NDNlMzUyMzUiLCJ1c2VybmFtZSI6Ikplbm55MiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzQ2MzYxMjM3LCJleHAiOjE3NDYzNjQ4Mzd9.wY7w74QJqedOmWK4laj6P6fURzaHHthOF7zpMPNwtY8\"",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "NewPost",
+          "method": "POST",
+          "endpoint": "http://<<baseURL>>/posts",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{ \n  \"title\":\"Hello\",\n  \"body\":\"First post\",\n  \"author\":\"68120215748174d8c7c5b17b\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "DeletePost",
+          "method": "DELETE",
+          "endpoint": "http://<<baseURL>>/posts/6812022d748174d8c7c5b17d",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "UpdatePost",
+          "method": "PUT",
+          "endpoint": "http://<<baseURL>>/posts/6812022d748174d8c7c5b17d",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{ \n  \"body\":\"This is an update to the post.\" \n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "_ref_id": "coll_ma9mzngc_801b4934-6e84-4b02-b623-e48fa83cd986"
+    },
+    {
+      "v": 7,
+      "name": "Comment",
+      "folders": [],
+      "requests": [
+        {
+          "v": "12",
+          "name": "GetAllComment",
+          "method": "GET",
+          "endpoint": "http://<<baseURL>>/comments",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "NewComment",
+          "method": "POST",
+          "endpoint": "http://<<baseURL>>/comments",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{ \n  \"text\":\"Nice post!\",\n  \"author\":\"6812180c8e07afb943e35235\",\n  \"post\":\"681204ca748174d8c7c5b186\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "DeleteComment",
+          "method": "DELETE",
+          "endpoint": "http://<<baseURL>>/comments/681204f5748174d8c7c5b188",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "GetCommentByID",
+          "method": "GET",
+          "endpoint": "http://<<baseURL>>/comments/681204f5748174d8c7c5b188",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "12",
+          "name": "UpdateComment",
+          "method": "PUT",
+          "endpoint": "http://<<baseURL>>/comments/681204f5748174d8c7c5b188",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{ \n  \"text\":\"Actually, great post!\" \n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "_ref_id": "coll_ma9mzt39_19d4e02f-c773-4e3d-914a-7d90ae8f4e26"
+    }
+  ],
+  "requests": [],
+  "headers": [],
+  "auth": {
+    "authType": "none",
+    "authActive": true
+  },
+  "_ref_id": "coll_ma9mxnu2_b33854a9-3cf6-4462-9444-6aead1193903"
+}
